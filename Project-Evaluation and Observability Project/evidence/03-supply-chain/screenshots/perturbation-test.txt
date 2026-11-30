@@ -1,0 +1,27 @@
+Supply Chain Risk Investigation — Timeout Perturbation Test
+==============================================================
+
+Command:
+cd /voc/work/cd15552-.../Investigate Supply Chain Risk.../03-resilient-coordinator/solution
+supply-chain-investigate meridian --offline --simulate-timeout
+
+Expected Behavior: System gracefully degrades when logistics source times out
+Test Result: PASSED ✅
+
+Evidence: Briefing completes with partial results and failure annotation
+
+Sources unavailable: logistics unavailable (timeout)
+
+Verification:
+✅ Briefing generated successfully despite source failure
+✅ Failed source explicitly annotated (not silently skipped)
+✅ Contested section is EMPTY (conflicting metrics require both sources)
+✅ Incomplete section shows late_shipment_count moved to incomplete:
+   "missing source: timeout reading logistics"
+✅ Well-Established metrics preserved (data from other sources)
+✅ System returns usable partial results (3 of 4 sources available)
+
+Result: Graceful degradation confirmed — partial > abort
+        System does not fail when one source times out
+
+============================== PASSED ==============================
