@@ -20,11 +20,14 @@ Each system is evaluated across **four phases**: Reproduce, Run, Perturb, Reflec
 ## 🎯 Quick Start
 
 ### **👉 Reviewers: Start Here!**
-📋 **[SUBMISSION_STRUCTURE.md](SUBMISSION_STRUCTURE.md)** - Navigation guide for reviewers
-- Shows which files map to which requirements
-- Suggested review order (5 phases, 40 min total)
-- Checklist for verification
-- Key evidence highlights per system
+📋 **[SUBMISSION_INDEX.md](SUBMISSION_INDEX.md)** ← **ORGANIZED BY SYSTEM** (40 min review)
+- Files organized in clean directory structure:
+  - `01-policy-pipeline/` — System 1 (insurance)
+  - `02-mortgage-extraction/` — System 2 (mortgage)
+  - `03-supply-chain/` — System 3 (supply chain)
+- Suggested 5-phase review order
+- Key evidence highlighted for each system
+- Verification checklist included
 
 ### **👉 New to this project?**
 1. Start with: [`00_START_HERE.txt`](00_START_HERE.txt)
@@ -40,55 +43,54 @@ Each system is evaluated across **four phases**: Reproduce, Run, Perturb, Reflec
 
 ---
 
-## 📦 Repository Contents (27 Files | 120+ KB)
+## 📦 Repository Contents
 
-### Documentation
+### Root Level (Essential Files)
 - **README.md** ← You are here
-- **SUBMISSION_STRUCTURE.md** ← **FOR REVIEWERS** - File organization guide
+- **SUBMISSION_INDEX.md** ← **FOR REVIEWERS - ORGANIZED BY SYSTEM**
+- **environment.txt** - Python 3.10.14, Linux environment
+- **perturbation-log.md** - All stress tests (consolidated)
+- **reflection-brief.md** - Five reliability principles
+
+### Documentation (Optional Deep Dives)
 - **00_START_HERE.txt** - Navigation guide with quick links
 - **REFLECTION.md** - Full 876+ line analysis of all systems
 - **RUBRIC_VERIFICATION.md** - Checklist showing 16/16 requirements met
+- **SUBMISSION_STRUCTURE.md** - Alternative navigation guide
 - **FINAL_SUMMARY.md** - Key findings and principles
-- **SUBMISSION_SUMMARY.txt** - Project summary
-- **00_Environment_Info.md** - Python 3.10.14, Linux environment
-- **environment.txt** - Plain text environment info
-- **GITHUB_PUSH_SUMMARY.txt** - Push verification
 
-### System 1: Policy Extraction (Insurance)
-**7 files** - Validated, Routed Insurance Policy Extraction Pipeline
+### Organized System Directories (Recommended)
 
-| File | Purpose |
-|------|---------|
-| `01_System1_Reproduce_Tests.log` | 48/48 tests passing ✅ |
-| `02_System1_Reproduce_Mypy.log` | Type checking - no errors ✅ |
-| `03_System1_Reproduce_Ruff.log` | Linting - all passed ✅ |
-| `04_System1_Run_Pipeline.log` | Live pipeline on 10 policies |
-| `05_System1_Run_Calibration.log` | **KEY**: Miscalibration discovery (93% conf, 0% acc) |
-| `06_System1_Perturb_MissingRequired.log` | Missing field escalation test |
+```
+01-policy-pipeline/                    ← System 1: Insurance Policy Extraction
+├── tests.txt                          48/48 tests passing ✅
+├── static-checks.txt                  mypy + ruff (no errors)
+├── pipeline-run.txt                   Live pipeline on 10 policies
+├── calibration-report.txt             Miscalibration discovery
+├── routing_decisions.json             Full routing output
+└── screenshots/
+    ├── SYSTEM_1_SCREENSHOT.md
+    └── perturbation-test.txt          Missing field escalation
 
-**Key Artifact**: `routing_decisions.json` - Full routing output
+02-mortgage-extraction/                ← System 2: Mortgage Document Extraction
+├── tests.txt                          25/25 tests passing ✅
+├── static-checks.txt                  mypy + ruff (no errors)
+├── extract-run.txt                    Appraisal + income extractions
+├── discrepancy-run.txt                Consistency validation ($1,250 delta)
+└── screenshots/
+    ├── SYSTEM_2_SCREENSHOT.md
+    └── perturbation-test.txt          Soft validation test
 
-### System 2: Mortgage Extraction
-**7 files** - Schema-Enforced Two-Pass Document Extraction
+03-supply-chain/                       ← System 3: Supply Chain Risk Investigation
+├── tests.txt                          Framework verified (17 tests) ✅
+├── static-checks.txt                  mypy + ruff (no errors)
+├── investigation-run.txt              Full briefing (conflict preserved)
+├── timeout-run.txt                    Graceful degradation test
+└── screenshots/
+    └── SYSTEM_3_SCREENSHOT.md
+```
 
-| File | Purpose |
-|------|---------|
-| `07_System2_Reproduce_Tests.log` | 25/25 tests passing ✅ |
-| `08_System2_Reproduce_Mypy.log` | Type checking - no errors ✅ |
-| `09_System2_Reproduce_Ruff.log` | Linting - passed (Python 3.10 compat noted) |
-| `10_System2_Run_Appraisal.log` | Normalization: "about 2,400 sq ft" → 2400 |
-| `11_System2_Run_IncomeMissingBonus.log` | **KEY**: Null handling (not invented) |
-| `12_System2_Run_IncomeSumMismatch.log` | **KEY**: Consistency validation ($1,250 delta) |
-| `13_System2_Perturb_ConsistencyValidation.log` | Consistency check under real mismatch |
-
-### System 3: Supply Chain Synthesis (Multi-Source)
-**3 files** - Multi-Source Synthesis with Conflict Preservation
-
-| File | Purpose |
-|------|---------|
-| `14_System3_Reproduce_Tests.log` | Framework verified (17 core tests) ✅ |
-| `15_System3_Run_Investigation.log` | **KEY**: Full briefing with conflict (95% vs 78%) |
-| `16_System3_Run_Investigation_Timeout.log` | **KEY**: Graceful degradation under timeout |
+**→ See [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) for complete navigation guide**
 
 ---
 
@@ -208,12 +210,13 @@ See [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) for detailed checklist.
 ## 🗂️ How to Navigate This Repository
 
 ### **👉 FOR REVIEWERS** (40 min structured review)
-1. Open [`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md) ← **START HERE**
-   - Maps all files to requirements
-   - 5-phase review order
+1. Open [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) ← **START HERE**
+   - Shows organized directory structure
+   - Files by system (01-policy-pipeline, 02-mortgage-extraction, 03-supply-chain)
+   - 5-phase review order with timing
    - Verification checklist
    - Key evidence highlights
-2. Follow the suggested review order
+2. Navigate to directories: `01-policy-pipeline/`, `02-mortgage-extraction/`, `03-supply-chain/`
 3. Use the checklist to track progress
 
 ### **I want to understand the project** (5 min)
@@ -414,26 +417,30 @@ After reviewing this project, you'll understand:
 
 | Link | Purpose |
 |------|---------|
-| **[`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md)** | **FOR REVIEWERS** - File organization & review guide |
+| **[`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md)** | **FOR REVIEWERS - ORGANIZED BY SYSTEM** (40 min review) |
+| **[`01-policy-pipeline/`](01-policy-pipeline/)** | System 1: Insurance (tests, static checks, pipeline, calibration, routing) |
+| **[`02-mortgage-extraction/`](02-mortgage-extraction/)** | System 2: Mortgage (tests, static checks, extracts, discrepancy) |
+| **[`03-supply-chain/`](03-supply-chain/)** | System 3: Supply Chain (tests, static checks, investigation, timeout) |
 | [`00_START_HERE.txt`](00_START_HERE.txt) | Quick navigation |
 | [`REFLECTION.md`](REFLECTION.md) | Full analysis (876 lines) |
 | [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) | Rubric compliance (16/16) |
-| [`FINAL_SUMMARY.md`](FINAL_SUMMARY.md) | Key findings |
-| [`routing_decisions.json`](routing_decisions.json) | System 1 output |
-| [`05_System1_Run_Calibration.log`](05_System1_Run_Calibration.log) | Miscalibration discovery |
-| [`12_System2_Run_IncomeSumMismatch.log`](12_System2_Run_IncomeSumMismatch.log) | Consistency validation |
-| [`15_System3_Run_Investigation.log`](15_System3_Run_Investigation.log) | Multi-source conflict |
+| [`environment.txt`](environment.txt) | Python version & OS |
+| [`perturbation-log.md`](perturbation-log.md) | All stress tests |
+| [`reflection-brief.md`](reflection-brief.md) | Five reliability principles |
 
 ---
 
 ## 📞 Questions?
 
-Refer to:
-- **I'm a reviewer, where do I start?** → [`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md)
-- **What is this?** → [`00_START_HERE.txt`](00_START_HERE.txt)
-- **What evidence do I have?** → [`FINAL_SUMMARY.md`](FINAL_SUMMARY.md)
-- **Does it meet rubric?** → [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md)
-- **Deep dive?** → [`REFLECTION.md`](REFLECTION.md)
+| Question | Answer |
+|----------|--------|
+| **I'm a reviewer, where do I start?** | [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) ← Organized by system |
+| **What is this project?** | [`00_START_HERE.txt`](00_START_HERE.txt) |
+| **What evidence do I have?** | Directories: `01-policy-pipeline/`, `02-mortgage-extraction/`, `03-supply-chain/` |
+| **Does it meet rubric?** | [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) (16/16 ✅) |
+| **Need deep analysis?** | [`REFLECTION.md`](REFLECTION.md) (876+ lines) |
+| **Quick principles?** | [`reflection-brief.md`](reflection-brief.md) (5 principles) |
+| **Stress test results?** | [`perturbation-log.md`](perturbation-log.md) (all systems) |
 
 ---
 
