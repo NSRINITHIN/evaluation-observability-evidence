@@ -221,12 +221,12 @@ See [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) for detailed checklist.
 
 ### **I want to understand the project** (5 min)
 1. Read this README
-2. Skim [`00_START_HERE.txt`](00_START_HERE.txt)
+2. Review [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) for organized files
 
 ### **I want to see the evidence** (20 min)
-1. Open [`FINAL_SUMMARY.md`](FINAL_SUMMARY.md) for key findings
-2. Click on **System 1 Evidence** files above
-3. View [`routing_decisions.json`](routing_decisions.json) (formatted JSON)
+1. Navigate to system directories: `01-policy-pipeline/`, `02-mortgage-extraction/`, `03-supply-chain/`
+2. Each directory contains organized test results, checks, runs, and evidence
+3. View `01-policy-pipeline/routing_decisions.json` for structured routing output
 
 ### **I want complete analysis** (60 min)
 1. Read [`REFLECTION.md`](REFLECTION.md) - full writeup
@@ -435,7 +435,7 @@ After reviewing this project, you'll understand:
 | Question | Answer |
 |----------|--------|
 | **I'm a reviewer, where do I start?** | [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) ← Organized by system |
-| **What is this project?** | [`00_START_HERE.txt`](00_START_HERE.txt) |
+| **Quick overview?** | This README + [`SUBMISSION_INDEX.md`](SUBMISSION_INDEX.md) |
 | **What evidence do I have?** | Directories: `01-policy-pipeline/`, `02-mortgage-extraction/`, `03-supply-chain/` |
 | **Does it meet rubric?** | [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) (16/16 ✅) |
 | **Need deep analysis?** | [`REFLECTION.md`](REFLECTION.md) (876+ lines) |
