@@ -19,6 +19,13 @@ Each system is evaluated across **four phases**: Reproduce, Run, Perturb, Reflec
 
 ## 🎯 Quick Start
 
+### **👉 Reviewers: Start Here!**
+📋 **[SUBMISSION_STRUCTURE.md](SUBMISSION_STRUCTURE.md)** - Navigation guide for reviewers
+- Shows which files map to which requirements
+- Suggested review order (5 phases, 40 min total)
+- Checklist for verification
+- Key evidence highlights per system
+
 ### **👉 New to this project?**
 1. Start with: [`00_START_HERE.txt`](00_START_HERE.txt)
 2. Then read: [`REFLECTION.md`](REFLECTION.md) (comprehensive analysis)
@@ -37,12 +44,14 @@ Each system is evaluated across **four phases**: Reproduce, Run, Perturb, Reflec
 
 ### Documentation
 - **README.md** ← You are here
+- **SUBMISSION_STRUCTURE.md** ← **FOR REVIEWERS** - File organization guide
 - **00_START_HERE.txt** - Navigation guide with quick links
 - **REFLECTION.md** - Full 876+ line analysis of all systems
 - **RUBRIC_VERIFICATION.md** - Checklist showing 16/16 requirements met
 - **FINAL_SUMMARY.md** - Key findings and principles
 - **SUBMISSION_SUMMARY.txt** - Project summary
 - **00_Environment_Info.md** - Python 3.10.14, Linux environment
+- **environment.txt** - Plain text environment info
 - **GITHUB_PUSH_SUMMARY.txt** - Push verification
 
 ### System 1: Policy Extraction (Insurance)
@@ -197,6 +206,15 @@ See [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) for detailed checklist.
 ---
 
 ## 🗂️ How to Navigate This Repository
+
+### **👉 FOR REVIEWERS** (40 min structured review)
+1. Open [`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md) ← **START HERE**
+   - Maps all files to requirements
+   - 5-phase review order
+   - Verification checklist
+   - Key evidence highlights
+2. Follow the suggested review order
+3. Use the checklist to track progress
 
 ### **I want to understand the project** (5 min)
 1. Read this README
@@ -396,6 +414,7 @@ After reviewing this project, you'll understand:
 
 | Link | Purpose |
 |------|---------|
+| **[`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md)** | **FOR REVIEWERS** - File organization & review guide |
 | [`00_START_HERE.txt`](00_START_HERE.txt) | Quick navigation |
 | [`REFLECTION.md`](REFLECTION.md) | Full analysis (876 lines) |
 | [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md) | Rubric compliance (16/16) |
@@ -410,6 +429,7 @@ After reviewing this project, you'll understand:
 ## 📞 Questions?
 
 Refer to:
+- **I'm a reviewer, where do I start?** → [`SUBMISSION_STRUCTURE.md`](SUBMISSION_STRUCTURE.md)
 - **What is this?** → [`00_START_HERE.txt`](00_START_HERE.txt)
 - **What evidence do I have?** → [`FINAL_SUMMARY.md`](FINAL_SUMMARY.md)
 - **Does it meet rubric?** → [`RUBRIC_VERIFICATION.md`](RUBRIC_VERIFICATION.md)
