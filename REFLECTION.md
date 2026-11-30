@@ -15,9 +15,9 @@ This project demonstrates three complementary approaches to building trustworthy
 ✅ **Test Categories**: Retry logic, batch processing, independent review, HITL routing
 
 **Evidence**: 
-- `01_System1_Reproduce_Tests.log`: All 48 tests passed
-- `02_System1_Reproduce_Mypy.log`: No type errors
-- `03_System1_Reproduce_Ruff.log`: No linting errors
+- `01-policy-pipeline/tests.txt`: All 48 tests passed
+- `01-policy-pipeline/static-checks.txt`: No type errors
+- `01-policy-pipeline/static-checks.txt`: No linting errors
 
 ### Demonstrate Behavior
 
@@ -127,9 +127,9 @@ test_ac_01_04_missing_source_halts_immediately PASSED
 - Shim does not alter production code behavior
 
 **Evidence**:
-- `07_System2_Reproduce_Tests.log`: All 25 tests passed
-- `08_System2_Reproduce_Mypy.log`: No type errors
-- `09_System2_Reproduce_Ruff.log`: Compatibility note documented
+- `02-mortgage-extraction/tests.txt`: All 25 tests passed
+- `02-mortgage-extraction/static-checks.txt`: No type errors
+- `02-mortgage-extraction/static-checks.txt`: Compatibility note documented
 
 ### Demonstrate Behavior
 
@@ -273,12 +273,12 @@ test_ac_04_04_real_paystub_with_sum_mismatch_is_flagged PASSED
 ## System 3: Multi-Source Synthesis Under Conflict and Source Failure
 
 ### Reproduce & Verify
-✅ **Framework Verification**: 17 core tests passing
+✅ **Framework Verification**: 34 tests passing
 ✅ **Architecture**: Coordinator, claim models, memory store, synthesis confirmed
 ✅ **Offline Capability**: Operates on recorded source data
 
 **Evidence**:
-- `14_System3_Reproduce_Tests.log`: 17 tests passing (framework verified)
+- `03-supply-chain/tests.txt`: 34 tests passing
 
 ### Demonstrate Behavior
 
@@ -299,7 +299,7 @@ class Claim:
 #### 2. Conflict Preservation (Not Reconciliation)
 **Actual Investigation Output**: On-Time Delivery Conflict
 
-From `15_System3_Run_Investigation.log`:
+From `03-supply-chain/investigation-run.txt`:
 ```
 ### on_time_delivery_rate  _[2 sources, conflicting]_  ⚠️ ESCALATE
 - escalation: high-impact metric is contested across sources
@@ -315,7 +315,7 @@ From `15_System3_Run_Investigation.log`:
 - System cannot know which source is authoritative without domain knowledge
 
 #### 3. Resilience to Source Failure (Timeout Path)
-**Actual Timeout Simulation Output**: From `16_System3_Run_Investigation_Timeout.log`
+**Actual Timeout Simulation Output**: From `03-supply-chain/timeout-run.txt`
 
 When logistics source is forced to timeout:
 ```
@@ -441,30 +441,30 @@ Classify your errors:
 ## Evidence Pack Contents
 
 ### System 1: Policy Extraction
-1. `01_System1_Reproduce_Tests.log` — 48 tests passing
-2. `02_System1_Reproduce_Mypy.log` — Type checking clean
-3. `03_System1_Reproduce_Ruff.log` — Linting passed
+1. `01-policy-pipeline/tests.txt` — 48 tests passing
+2. `01-policy-pipeline/static-checks.txt` — Type checking clean
+3. `01-policy-pipeline/static-checks.txt` — Linting passed
 4. `04_System1_Run_Pipeline.log` — Live pipeline execution (10 policies)
 5. `05_System1_Run_Calibration.log` — Calibration report with miscalibration example
 6. `06_System1_Perturb_MissingRequired.log` — Perturbation test: escalation on missing field
 7. `routing_decisions.json` — Full routing output (auto_approve, human_review, spot_check, escalations)
 
 ### System 2: Mortgage Extraction
-1. `07_System2_Reproduce_Tests.log` — 25 tests passing
-2. `08_System2_Reproduce_Mypy.log` — Type checking clean
-3. `09_System2_Reproduce_Ruff.log` — Linting passed (Python 3.10 compatibility noted)
+1. `02-mortgage-extraction/tests.txt` — 25 tests passing
+2. `02-mortgage-extraction/static-checks.txt` — Type checking clean
+3. `02-mortgage-extraction/static-checks.txt` — Linting passed (Python 3.10 compatibility noted)
 4. `10_System2_Run_Appraisal.log` — Extraction: "about 2,400 sq ft" → 2400 (normalized)
 5. `11_System2_Run_IncomeMissingBonus.log` — Extraction: missing bonus returns null, not invented
 6. `12_System2_Run_IncomeSumMismatch.log` — Extraction: consistency check flags $1,250 discrepancy
 7. `13_System2_Perturb_ConsistencyValidation.log` — Perturbation test: consistency check passes
 
 ### System 3: Supply Chain Risk
-1. `14_System3_Reproduce_Tests.log` — Framework verification (17 core tests passing)
-2. `15_System3_Run_Investigation.log` — Full investigation run (normal mode)
+1. `03-supply-chain/tests.txt` — Framework verification (34 tests passing)
+2. `03-supply-chain/investigation-run.txt` — Full investigation run (normal mode)
    - Well-Established: 6 metrics (average lead time, defect rate, field recall, return rate, late shipments, port disruption)
    - Contested: on-time delivery rate (95% vs 78% conflict preserved and attributed)
    - Incomplete: production capacity (no source reported)
-3. `16_System3_Run_Investigation_Timeout.log` — Investigation with source failure simulation
+3. `03-supply-chain/timeout-run.txt` — Investigation with source failure simulation
    - Logistics source forced to timeout mid-run
    - System completes with 3 of 4 sources
    - Failure annotated in briefing header
